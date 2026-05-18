@@ -8,6 +8,8 @@ import SellerDetailPage from './pages/SellerDetailPage';
 import AddSellerPage from './pages/AddSellerPage';
 import HotLeadsPage from './pages/HotLeadsPage';
 import Layout from './components/Layout';
+import ScrapingPage from './pages/ScrapingPage';
+
 
 function AppContent() {
   const isLoggedIn = !!sessionStorage.getItem('koombiyo_token');
@@ -33,6 +35,7 @@ function AppContent() {
           <Route path="/hot-leads" element={<HotLeadsPage />} />
           <Route path="/sellers/:id" element={<SellerDetailPage />} />
           <Route path="/add" element={<AddSellerPage />} />
+          <Route path="/scraping" element={<ScrapingPage />} />
         </Routes>
       </Layout>
     </Router>

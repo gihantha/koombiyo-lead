@@ -3,6 +3,7 @@ import cors from 'cors';
 import dotenv from 'dotenv';
 import authRoutes from './routes/auth.js';
 import sellersRoutes from './routes/sellers.js';
+import scraperRoutes from './routes/scraper.js';
 import pool from './database/db.js';
 
 // Load env vars
@@ -24,6 +25,7 @@ app.get('/health', (req, res) => {
 // API routes
 app.use('/api/auth', authRoutes);
 app.use('/api/sellers', sellersRoutes);
+app.use('/api/scraper', scraperRoutes);  // Add this line
 
 // Start server after DB connection test
 (async () => {

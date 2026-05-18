@@ -297,6 +297,24 @@ function SellerDetailPage() {
                     </div>
                   </div>
                 )}
+                {/* Social Media URL */}
+{seller.social_media_url && (
+  <div className="mt-3 pt-3 border-t border-gray-200 dark:border-dark-border">
+    <div className="flex items-center gap-2 text-gray-500 dark:text-gray-400 mb-2">
+      <LinkIcon size={16} />
+      <span className="text-sm font-medium">Social Media Profile</span>
+    </div>
+    <a 
+      href={seller.social_media_url} 
+      target="_blank" 
+      rel="noopener noreferrer"
+      className="text-orange-600 dark:text-orange-400 hover:underline text-sm break-all flex items-center gap-1"
+    >
+      {seller.social_media_url}
+      <ExternalLink size={12} />
+    </a>
+  </div>
+)}
                 
                 {!seller.contact_info && (
                   <div className="text-center py-6 text-gray-400">

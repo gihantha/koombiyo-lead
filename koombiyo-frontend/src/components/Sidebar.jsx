@@ -3,11 +3,14 @@ import { Link, useLocation } from 'react-router-dom';
 import { LayoutDashboard, Users, PlusCircle, LogOut, Flame } from 'lucide-react';
 import ThemeToggle from './ThemeToggle';
 import { useTheme } from '../context/ThemeContext';
+import { Search } from 'lucide-react';
+
 
 const nav = [
   { to: '/overview', label: 'Dashboard', icon: LayoutDashboard },
   { to: '/sellers', label: 'All Sellers', icon: Users },
   { to: '/hot-leads', label: 'Hot Leads', icon: Flame },
+  { to: '/scraping', label: 'Lead Scraper', icon: Search },  // Add this line
   { to: '/add', label: 'Add Seller', icon: PlusCircle },
 ];
 

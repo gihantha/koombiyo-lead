@@ -46,3 +46,43 @@ INSERT INTO posts (seller_id, content, keywords_detected) VALUES
 (3, 'New collection just arrived! Check out our latest designs.', JSON_ARRAY()),
 (4, 'Delivery available anywhere in Sri Lanka. COD accepted.', JSON_ARRAY('delivery available', 'cod')),
 (5, 'Same day delivery in Colombo. Inbox to order now!', JSON_ARRAY('same day delivery', 'inbox to order'));
+
+-- Scraping logs table
+CREATE TABLE IF NOT EXISTS scraping_logs (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  platform VARCHAR(50) NOT NULL,
+  keyword VARCHAR(200),
+  status ENUM('running', 'completed', 'failed') DEFAULT 'running',
+  started_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  completed_at TIMESTAMP NULL,
+  output TEXT,
+  error TEXT,
+  INDEX idx_platform (platform),
+  INDEX idx_status (status)
+) ENGINE=InnoDB;
+
+-- Scraping keywords table
+CREATE TABLE IF NOT EXISTS scraping_keywords (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  platform VARCHAR(50) NOT NULL,
+  keyword VARCHAR(200) NOT NULL,
+  active BOOLEAN DEFAULT TRUE,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY unique_keyword_platform (platform, keyword)
+) ENGINE=InnoDB;
+
+-- Add social_media_url column to sellers table
+ALTER TABLE sellers ADD COLUMN social_media_url VARCHAR(500) AFTER contact_info;
+ALTER TABLE sellers ADD INDEX idx_social_url (social_media_url(255));
+
+-- Insert default keywords
+INSERT INTO scraping_keywords (platform, keyword) VALUES
+('Instagram', 'srilankaboutique'),
+('Instagram', 'colombofashion'),
+('Instagram', 'lkfashion'),
+('Instagram', 'sareeshop'),
+('Facebook', 'sri lanka boutique'),
+('Facebook', 'colombo fashion store'),
+('Facebook', 'online boutique sri lanka'),
+('TikTok', 'srilankafashion'),
+('TikTok', 'colombostyle');
